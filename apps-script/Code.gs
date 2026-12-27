@@ -3,7 +3,7 @@
 
 /* ===== הגדרות: שני הערכים היחידים שממלאים ===== */
 var CONFIG = {
-  CLIENT_ID: '',   // Client ID של Google, מסתיים ב .apps.googleusercontent.com (אותו ערך כמו ב js/config.js)
+  CLIENT_ID: '579844147643-mb444hhnpa1c9602qa2heldmp3v45mbe.apps.googleusercontent.com',   // Client ID של Google, מסתיים ב .apps.googleusercontent.com (אותו ערך כמו ב js/config.js)
   SITE_URL: 'https://bonim-bgu.github.io/bonim-events/'
 };
 
