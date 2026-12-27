@@ -8,6 +8,7 @@
 | `event.html` | פרטי אירוע והרשמה |
 | `feedback.html` | משוב אנונימי |
 | `admin.html` | מסך הצוות |
+| `privacy.html` | מדיניות פרטיות. נדרשת גם בשביל הכניסה עם Google |
 | `js/config.js` | שני הערכים שממלאים: כתובת השרת ו Client ID |
 | `js/questions.js` | סוגי השאלות |
 | `apps-script/Code.gs` | השרת. מעתיקים אותו ידנית ל Apps Script |
@@ -21,7 +22,7 @@
 3. בוחרים למעלה את הפונקציה `setup`, לוחצים Run ומאשרים הרשאות. נוצרות הלשוניות "אירועים" ו"צוות".
 4. בלשונית "צוות" מוסיפים שורה לכל איש צוות: מייל Google ושם. רק מי שמופיע שם נכנס למסך הצוות.
 5. מריצים באותה דרך את `installTriggers`. מעכשיו התזכורות נבדקות פעם בשעה.
-6. יוצרים Client ID ב https://console.cloud.google.com : פרויקט חדש, APIs & Services ← Credentials ← Create credentials ← OAuth client ID ← Web application. ב Authorized JavaScript origins מוסיפים `https://bonim-bgu.github.io` בלי לוכסן בסוף. ב OAuth consent screen צריך Publish app, אחרת רק משתמשי בדיקה יוכלו להיכנס.
+6. יוצרים Client ID ב https://console.cloud.google.com : פרויקט חדש, APIs & Services ← Credentials ← Create credentials ← OAuth client ID ← Web application. ב Authorized JavaScript origins מוסיפים `https://bonim-bgu.github.io` בלי לוכסן בסוף. ב Branding ממלאים את כתובת האתר ואת `privacy.html`, ואז ב Audience לוחצים Publish app, אחרת רק משתמשי בדיקה יוכלו להיכנס.
 7. מדביקים את ה Client ID בשני מקומות: `CLIENT_ID` בראש `Code.gs`, ו `CLIENT_ID` בקובץ `js/config.js`.
 8. ב Apps Script: Deploy ← New deployment ← Web app. Execute as: Me. Who has access: Anyone. את הכתובת שמסתיימת ב `/exec` מדביקים ב `API_URL` בקובץ `js/config.js`.
 9. מעלים את כל הקבצים לריפו `bonim-events` בארגון bonim-bgu.
