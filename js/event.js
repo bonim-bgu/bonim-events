@@ -22,7 +22,7 @@ async function loadEvent() {
     <label class="trap" aria-hidden="true">website<input name="website" tabindex="-1" autocomplete="off"></label>
     <div id="err" role="alert"></div>
     <button class="btn main">הרשמה לאירוע</button>
-    <details><summary>מה עושים עם הפרטים שלי?</summary><p>הפרטים נשמרים בגיליון של צוות בונים, ומשמשים לניהול האירוע ולשליחת אישור ותזכורת. משתתפים אחרים לא רואים אותם. לתיקון או למחיקה: <a class="ltr" href="mailto:bonim.community.bgu@gmail.com">bonim.community.bgu@gmail.com</a></p></details>
+    <details><summary>מה עושים עם הפרטים שלי?</summary><p>הפרטים נשמרים בגיליון של צוות בונים, ומשמשים לניהול האירוע ולשליחת אישור ותזכורת. משתתפים אחרים לא רואים אותם. לתיקון או למחיקה: <a class="ltr" href="mailto:bonim.community.bgu@gmail.com">bonim.community.bgu@gmail.com</a></p><a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות המלאה</a></details>
   </form>`;
   $('#reg').onsubmit = x => { x.preventDefault(); submit(ev, x.target); };
 }
