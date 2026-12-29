@@ -204,7 +204,7 @@ function register_(b) {
   var p = { name: text_(b.name, 80), phone: phone_(b.phone), email: text_(b.email, 120).toLowerCase(), year: text_(b.year, 20) };
   if (!p.name) throw fail_('חסר שם מלא');
   if (!p.phone) throw fail_('מספר הפלאפון לא תקין');
-  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(p.email)) throw fail_('כתובת המייל לא תקינה');
+  if (p.email && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(p.email)) throw fail_('כתובת המייל לא תקינה');
   if (YEARS.indexOf(p.year) < 0) throw fail_('צריך לבחור שנתון');
   var e = locked_(function () {
     var e = event_(b.id);
@@ -217,9 +217,9 @@ function register_(b) {
     addRow_(sh, a);
     return e;
   });
-  // ההרשמה כבר שמורה. אם המייל נכשל, זה לא מבטל אותה
+  // המייל לא חובה. ההרשמה כבר שמורה, ואם המייל נכשל, זה לא מבטל אותה
   var mailed = false;
-  try { if (MailApp.getRemainingDailyQuota() > 0) { mail_(p.email, 'נרשמת: ' + e.name, 'ההרשמה שלך נקלטה', p.name, e); mailed = true; } }
+  try { if (p.email && MailApp.getRemainingDailyQuota() > 0) { mail_(p.email, 'נרשמת: ' + e.name, 'ההרשמה שלך נקלטה', p.name, e); mailed = true; } }
   catch (x) { console.error(x); }
   return { mailed: mailed };
 }
