@@ -47,6 +47,8 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-heig
 textarea{min-height:104px;resize:vertical}
 [aria-invalid=true]{border:2px solid var(--err)!important}
 .e{color:var(--err);font-weight:700;margin:6px 0 0}
+.known{margin:0;color:var(--stone)}
+.stack{display:grid;gap:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pick{display:flex;gap:8px}
 .pick.col{flex-direction:column}
