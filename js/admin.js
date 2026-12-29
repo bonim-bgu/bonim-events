@@ -85,7 +85,7 @@ function regTab(e) {
       const show = list.filter(r => !s || r.name.toLowerCase().includes(s) || (d && r.phone.includes(d)));
       $('#ppl').innerHTML = show.map(r => `<div class="per"><div class="top"><button class="who" aria-expanded="false" data-p="${esc(r.phone)}"><b>${esc(r.name)}</b><span class="sub">${esc(r.year)}</span></button>
         <label class="chk"><input type="checkbox" data-p="${esc(r.phone)}" ${r.attended ? 'checked' : ''} aria-label="${esc(r.name)} הגיע">הגיע</label></div>
-        <div class="in" hidden><p><a class="ltr" href="tel:${esc(r.phone)}">${esc(r.phone)}</a></p><p><a class="ltr" href="mailto:${esc(r.email)}">${esc(r.email)}</a></p>
+        <div class="in" hidden><p><a class="ltr" href="tel:${esc(r.phone)}">${esc(r.phone)}</a></p>${r.email ? `<p><a class="ltr" href="mailto:${esc(r.email)}">${esc(r.email)}</a></p>` : ''}
         ${e.registrationQuestions.filter(q => r.answers[q.id]).map(q => `<p><b>${esc(q.label)}</b>${esc(r.answers[q.id])}</p>`).join('')}</div></div>`).join('') || '<p style="margin-top:16px">לא נמצאו נרשמים מתאימים.</p>';
       $$('.who').forEach(b => b.onclick = () => { const x = b.closest('.per').querySelector('.in'); x.hidden = !x.hidden; b.setAttribute('aria-expanded', String(!x.hidden)); });
       $$('.chk input').forEach(c => c.onchange = async () => {
@@ -146,7 +146,7 @@ function editView(e, el) {
     <div class="two">${f('startTime', 'התחלה', 'time')}${f('endTime', 'סיום <span class="opt">(לא חובה)</span>', 'time')}</div>
     ${f('location', 'מקום', 'text', 'maxlength="150"')}
     <div class="f"><label for="description">תיאור <span class="opt">(לא חובה)</span></label><textarea id="description" name="description" maxlength="2000">${esc(v.description)}</textarea></div>
-    ${f('reminderAt', 'מתי לשלוח תזכורת במייל? <span class="opt">(לא חובה)</span>', 'datetime-local')}
+    ${f('reminderAt', 'מתי לשלוח תזכורת למי שהשאיר מייל? <span class="opt">(לא חובה)</span>', 'datetime-local')}
     <label class="chk"><input type="checkbox" name="registrationOpen" ${v.registrationOpen ? 'checked' : ''}>ההרשמה פתוחה</label>
     ${[['registrationQuestions', 'שאלות נוספות בהרשמה'], ['feedbackQuestions', 'שאלות במשוב']].map(x => `<details data-b="${x[0]}"><summary>${x[1]} (<span class="n"></span>)</summary><div class="list"></div><button type="button" class="btn add">הוספת שאלה</button></details>`).join('')}
     <div id="err" role="alert"></div><button class="btn main">${isNew ? 'יצירת האירוע' : 'שמירת השינויים'}</button></form>`;
